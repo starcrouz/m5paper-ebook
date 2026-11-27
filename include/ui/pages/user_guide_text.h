@@ -1,40 +1,40 @@
 #ifndef EXPERIMENTAL_USERS_ZHENGSHUYU_READER_INCLUDE_UI_PAGES_USER_GUIDE_TEXT_H_
 #define EXPERIMENTAL_USERS_ZHENGSHUYU_READER_INCLUDE_UI_PAGES_USER_GUIDE_TEXT_H_
-const char* USER_GUIDE_TEXT = R"====(【功能说明】
+const char* USER_GUIDE_TEXT = R"====([Fonctions]
 
-1. 书架：显示SD卡 /books 目录下的 .txt 与 .epub 书籍列表（TXT 支持 UTF-8、UTF-16 LE/BE、GBK/GB18030 编码，EPUB 优先展示书名并支持独立插图页）与阅读进度。点击顶栏中间排序项可按最近阅读、书名、阅读进度或最近导入排序；长按书籍可清除记录或删除文件。上下/左右滑动或拨动滚轮可翻页，短按滚轮键可全刷清残影，底部可进入传书、设置或休眠。
+1. Livres : liste les livres .txt et .epub du dossier /books de la carte SD avec leur progression (TXT en UTF-8, UTF-16 LE/BE ou GBK/GB18030 ; EPUB avec titre et pages d'illustration). Touchez le tri au centre de la barre du haut pour trier par lecture récente, titre, progression ou date d'ajout. Un appui long sur un livre permet d'effacer sa progression ou de le supprimer. Glissez ou tournez la molette pour changer de page ; un appui court sur la molette rafraîchit l'écran. En bas : Transfert, Réglages, Veille.
 
-2. 无线传书：启动本地WiFi热点，手机或电脑连接热点后浏览器访问屏幕提示的IP地址，即可无线上传和管理书籍（/books）、字体（/fonts，支持 .ttf/.otf/.bin）及锁屏图片（/images，540x960 .png/.jpg）。
+2. Transfert sans fil : l'appareil crée un point d'accès WiFi. Connectez-y un téléphone ou un ordinateur, puis ouvrez dans le navigateur l'adresse IP affichée pour envoyer et gérer livres (/books), polices (/fonts, .ttf/.otf/.bin) et fonds d'écran (/images, 540x960 .png/.jpg).
 
-3. 阅读设置（系统设置与阅读菜单均可进入），分为两页，用底栏右侧按钮切换：
-3.1 排版设置：正文字体与字号（矢量字体支持 20-60px，点击数字可直接输入）、行间距（1.0-3.0 倍）、页边距（0-80px）、段首缩进、行下虚线、四个阅读方向（↓/←/↑/→），下方实时预览排版效果。
-3.2 操作设置：全刷间隔（每翻 N 页全刷一次以清除残影）、自动翻页（开关与间隔秒数）、点击区域、滑动操作、滚轮方向。
-3.3 点击区域：可选三栏或九宫格，点击示意图中的格子即可切换该区域的功能（上一页、下一页、菜单、全刷、无）。
-3.4 滑动操作：可分别设置向左、右、上、下滑动时的功能。
+3. Réglages de lecture (depuis les Réglages ou le menu de lecture), sur deux pages, à alterner avec le bouton en bas à droite :
+3.1 Mise en page : police et taille du texte (20 à 60 px pour les polices TTF, touchez le nombre pour le saisir), interligne (1.0 à 3.0), marges (0 à 80 px), alinéa, réglure, quatre orientations de lecture, avec aperçu en direct.
+3.2 Commandes : rafraîchissement complet (toutes les N pages, pour effacer les traces), page auto (activation et délai en secondes), zones tactiles, glissements, sens de la molette.
+3.3 Zones tactiles : 3 ou 9 zones ; touchez une case du schéma pour changer son action (page précédente, page suivante, menu, rafraîchir, aucune).
+3.4 Glissements : action pour chaque direction (gauche, droite, haut, bas).
 
-4. 系统设置：
-4.1 界面字体：支持内置 30px 字体或 /fonts 目录下的 TTF/OTF 字体。
-4.2 休眠模式：深度休眠或浅休眠，区别见下方「休眠与唤醒」。
-4.3 锁屏壁纸：可开启或关闭休眠壁纸，并在 /images 目录中选择图片。
-4.4 缓存清理：一键清理已删除书籍遗留的无效阅读记录与缓存（.cfg/.idx/.epc/.toc），或清理当前未使用的 TTF 字体缓存文件。
+4. Réglages système :
+4.1 Police menus : police intégrée 30 px ou police TTF/OTF du dossier /fonts.
+4.2 Mode veille : profonde ou légère (voir plus bas).
+4.3 Fond d'écran : active ou non l'image de veille et la choisit dans /images.
+4.4 Nettoyage : supprime les données des livres effacés (.cfg/.idx/.epc/.toc) ou le cache des polices TTF inutilisées.
 
-5. 休眠与唤醒：在书架、系统设置或阅读菜单中点击「休眠」进入休眠，唤醒后回到休眠前的页面或阅读位置。
-5.1 深度休眠（默认）：设备完全断电，最省电。向内长按滚轮键 3 秒开机。
-5.2 浅休眠：设备保持供电，按下或上下拨动滚轮即可立即唤醒，但待机耗电更多；连续浅休眠超过 24 小时会自动转为深度休眠。
+5. Veille et réveil : touchez Veille dans la bibliothèque, les réglages ou le menu de lecture. Au réveil, vous retrouvez la page où vous étiez.
+5.1 Veille profonde (par défaut) : l'appareil est éteint, c'est le plus économe. Appuyez 3 s sur la molette pour le rallumer.
+5.2 Veille légère : l'appareil reste alimenté et se réveille dès qu'on appuie ou tourne la molette, mais consomme davantage ; après 24 h, il passe en veille profonde.
 
-【阅读页操作】
+[En lecture]
 
-1. 翻页：默认点击屏幕左侧 1/3 为上一页、右侧 1/3 为下一页，向左滑为下一页、向右滑为上一页；也可上下拨动滚轮翻页。以上都可以在「操作设置」中修改。
+1. Tourner les pages : par défaut, touchez le tiers gauche de l'écran pour la page précédente et le tiers droit pour la suivante ; glissez vers la gauche pour avancer, vers la droite pour reculer ; la molette fonctionne aussi. Tout cela se change dans Commandes.
 
-2. 阅读菜单与目录：默认点击屏幕中央 1/3 或向下滑唤出菜单，可查看页码与进度，或返回书架、打开目录（支持章节跳转与页码/百分比跳转）、打开阅读设置、进入休眠；点击上方空白处可关闭菜单。
+2. Menu et sommaire : touchez le tiers central ou glissez vers le bas pour ouvrir le menu : page et progression, retour à la bibliothèque, sommaire (aller à un chapitre, une page ou un pourcentage), réglages de lecture, veille. Touchez le haut de l'écran pour fermer le menu.
 
-3. 自动翻页：在「操作设置」中开启后，阅读页会按设定的秒数自动翻到下一页，翻到书末自动停止；任何操作都会重新开始计时。
+3. Page auto : une fois activée dans Commandes, la page tourne toute seule selon le délai choisi et s'arrête à la fin du livre ; toute action relance le compte à rebours.
 
-4. 强制全刷：在阅读页、书架或章节目录页向内短按滚轮键，可立即执行一次全局刷新以清除屏幕残影。
+4. Rafraîchissement forcé : un appui court sur la molette (en lecture, dans la bibliothèque ou le sommaire) rafraîchit tout l'écran pour effacer les traces.
 
-【常见问题】
+[Problèmes]
 
-设备卡死：如果设备没有反应（例如长按滚轮键 3 秒仍无法开机或唤醒），请先按一下机器背面的 Reset 按键，然后再次尝试开机。
+Appareil bloqué : s'il ne répond plus (même après 3 s d'appui sur la molette), appuyez sur le bouton Reset au dos, puis rallumez-le.
 )====";
 
 #endif  // EXPERIMENTAL_USERS_ZHENGSHUYU_READER_INCLUDE_UI_PAGES_USER_GUIDE_TEXT_H_

@@ -22,7 +22,7 @@ bool IsLeadingIgnorable(uint32_t u) {
          u == 0x2018;
 }
 
-// Tier order for "最近阅读":
+// Tier order for "Récents":
 //   0 = `上次阅读` (`isLastRead` pinned at top)
 //   1 = Sequenced opened books (`last_read_seq > 0`, including 100% completed
 //       books, ordered strictly by `last_read_seq` descending)
@@ -37,7 +37,7 @@ int RecentReadBucket(const BookInfo& b) {
   return 3;
 }
 
-// Tier order for "阅读进度":
+// Tier order for "Progression":
 //   0 = `上次阅读` (`isLastRead` pinned at top)
 //   1 = `在读` (opened and < 100%, ordered by `progress` descending)
 //   2 = `未读` (never opened, before completed books)
@@ -59,15 +59,15 @@ bool HasBookBeenOpened(const BookInfo& book) {
 const char* BookshelfSortName(core::BookshelfSort mode) {
   switch (mode) {
     case core::BookshelfSort::kRecentRead:
-      return "最近阅读";
+      return "Récents";
     case core::BookshelfSort::kTitle:
-      return "书名";
+      return "Titre";
     case core::BookshelfSort::kReadingProgress:
-      return "阅读进度";
+      return "Progression";
     case core::BookshelfSort::kRecentImport:
-      return "最近导入";
+      return "Ajoutés";
   }
-  return "最近阅读";
+  return "Récents";
 }
 
 std::string BuildTitleSortKey(const std::string& title) {

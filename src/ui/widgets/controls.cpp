@@ -28,7 +28,7 @@ void DrawButton(UiPainter& p, const Rect& r, const std::string& label,
 }
 
 void DrawToggle(UiPainter& p, const Rect& r, bool on) {
-  DrawButton(p, r, on ? "开" : "关", on);
+  DrawButton(p, r, on ? "Oui" : "Non", on);
 }
 
 void Segmented::Draw(UiPainter& p, const Rect& area,

@@ -79,9 +79,9 @@ bool PowerService::DrawSleepScreen(core::Settings* settings, bool light,
   if (!drawn) {
     canvas.fillScreen(TFT_WHITE);
     ui::UiPainter& p = frame_.painter();
-    const std::string prompt1 = "系统已进入休眠";
+    const std::string prompt1 = "En veille";
     const std::string prompt2 =
-        light ? "按下或拨动滚轮即可唤醒" : "向内长按滚轮键2秒即可唤醒";
+        light ? "Molette pour réveiller" : "Appui long 2 s sur la molette";
     p.Prepare(prompt1 + prompt2);
     const int font_size = fonts_.ui_font_size();
     const int screen_w = canvas.width();

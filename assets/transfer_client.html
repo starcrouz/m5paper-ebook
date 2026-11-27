@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>M5Paper 资源传输</title>
+    <title>M5Paper – Transfert</title>
     <style>
         :root {
             --primary: #000000;
@@ -308,12 +308,12 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
 
     <div class="container" id="main-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-            <h2 style="font-size: 16px; font-weight: 600;">资源传输</h2>
-            <button class="btn-back" style="font-size: 12px; padding: 4px 8px;" onclick="showHelp()">使用说明</button>
+            <h2 style="font-size: 16px; font-weight: 600;">Transfert</h2>
+            <button class="btn-back" style="font-size: 12px; padding: 4px 8px;" onclick="showHelp()">Mode d'emploi</button>
         </div>
         <div class="tabs">
-            <div class="tab active" id="tab-btn-txt" onclick="switchTab('txt')">文件传输</div>
-            <div class="tab" id="tab-btn-ttf" onclick="switchTab('ttf')">字体转换</div>
+            <div class="tab active" id="tab-btn-txt" onclick="switchTab('txt')">Fichiers</div>
+            <div class="tab" id="tab-btn-ttf" onclick="switchTab('ttf')">Polices</div>
         </div>
 
         <!-- === TXT 传输模块 === -->
@@ -321,16 +321,16 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             <div id="step-select">
                 <div class="upload-area">
                     <div class="upload-icon">📄</div>
-                    <div style="color: var(--text-sub); font-size: 14px;" id="upload-hint">点击选择文件（可多选）</div>
+                    <div style="color: var(--text-sub); font-size: 14px;" id="upload-hint">Touchez pour choisir des fichiers (plusieurs possibles)</div>
                     <div class="file-name" id="file-name-display"></div>
                     <input type="file" id="file-input" multiple>
                 </div>
-                <button class="btn" id="upload-btn" disabled>开始发送</button>
+                <button class="btn" id="upload-btn" disabled>Envoyer</button>
             </div>
 
             <div id="step-progress" class="progress-container">
                 <div class="progress-header">
-                    <span class="progress-title" id="progress-label">正在传输...</span>
+                    <span class="progress-title" id="progress-label">Envoi en cours...</span>
                     <span id="progress-percent">0%</span>
                 </div>
                 <div class="progress-track">
@@ -338,7 +338,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
                 </div>
                 <div id="file-progress-wrap" style="display: none; margin-top: 14px;">
                     <div class="progress-header" style="font-size: 13px; margin-bottom: 6px;">
-                        <span class="progress-title" id="file-progress-label">当前文件...</span>
+                        <span class="progress-title" id="file-progress-label">Fichier en cours...</span>
                         <span id="file-progress-percent">0%</span>
                     </div>
                     <div class="progress-track" style="height: 6px;">
@@ -349,10 +349,10 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
 
             <div id="step-success" class="success-state">
                 <div class="success-icon" id="result-icon">✓</div>
-                <h2 id="result-title" style="font-size: 20px; margin-bottom: 10px;">传输完成</h2>
+                <h2 id="result-title" style="font-size: 20px; margin-bottom: 10px;">Envoi terminé</h2>
                 <div id="upload-summary" style="font-size: 14px; color: var(--text-sub); text-align: center; word-break: break-all;"></div>
-                <button class="btn" id="retry-btn" style="display: none; margin-top: 20px;">重试失败的文件</button>
-                <button class="btn" style="margin-top: 20px;" onclick="resetUploadState()">新的传输</button>
+                <button class="btn" id="retry-btn" style="display: none; margin-top: 20px;">Réessayer les fichiers en échec</button>
+                <button class="btn" style="margin-top: 20px;" onclick="resetUploadState()">Nouvel envoi</button>
             </div>
         </div>
 
@@ -361,27 +361,27 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             <div id="ttf-step-select">
                 <div class="upload-area" id="ttf-upload-area">
                     <div class="upload-icon">🔤</div>
-                    <div style="color: var(--text-sub); font-size: 14px;" id="ttf-upload-hint">点击选择 .ttf 字体</div>
+                    <div style="color: var(--text-sub); font-size: 14px;" id="ttf-upload-hint">Touchez pour choisir une police .ttf</div>
                     <div class="file-name" id="ttf-file-name-display"></div>
                     <input type="file" id="ttf-file-input" accept=".ttf">
                 </div>
                 <div class="ttf-settings">
-                    <span style="color: var(--text-main);">目标字号 (px)</span>
+                    <span style="color: var(--text-main);">Taille cible (px)</span>
                     <input type="number" id="ttf-font-size" value="24" min="16" max="40" step="1" oninput="this.value = this.value.replace(/[^0-9]/g, '');">
                 </div>
                 <div class="ttf-settings">
-                    <span style="color: var(--text-main);" title="清晰：高精细度，但体积较大；流畅：高流畅度（体积极小），但边缘有较明显锯齿。">字体版本</span>
+                    <span style="color: var(--text-main);" title="Nette : plus fine mais plus lourde ; Fluide : très légère et rapide, mais bords plus crénelés.">Version</span>
                     <div class="version-selector" id="ttf-version-selector">
-                        <div class="version-option active" data-value="3">清晰</div>
-                        <div class="version-option" data-value="1">流畅</div>
+                        <div class="version-option active" data-value="3">Nette</div>
+                        <div class="version-option" data-value="1">Fluide</div>
                     </div>
                 </div>
-                <button class="btn" id="ttf-convert-btn" disabled>开始转换</button>
+                <button class="btn" id="ttf-convert-btn" disabled>Convertir</button>
             </div>
 
             <div id="ttf-step-progress" class="progress-container">
                 <div class="progress-header">
-                    <span id="ttf-progress-text">正在解析字体...</span>
+                    <span id="ttf-progress-text">Analyse de la police...</span>
                     <span id="ttf-progress-percent">0%</span>
                 </div>
                 <div class="progress-track">
@@ -391,58 +391,58 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
 
             <div id="ttf-step-success" class="success-state">
                 <div class="success-icon" style="width: 32px; height: 32px; font-size: 16px; margin-bottom: 10px;">✓</div>
-                <h2 style="font-size: 16px; margin-bottom: 15px;">转换完成</h2>
+                <h2 style="font-size: 16px; margin-bottom: 15px;">Conversion terminée</h2>
                 <div style="display: flex; gap: 10px; width: 100%;">
-                    <button class="btn" style="margin-top: 0; background-color: #f0f0f0; color: var(--text-main);" onclick="downloadBin()">下载到本地</button>
-                    <button class="btn" style="margin-top: 0;" onclick="uploadBinToDevice()">传输至设备</button>
+                    <button class="btn" style="margin-top: 0; background-color: #f0f0f0; color: var(--text-main);" onclick="downloadBin()">Télécharger</button>
+                    <button class="btn" style="margin-top: 0;" onclick="uploadBinToDevice()">Envoyer à l'appareil</button>
                 </div>
-                <button style="background:none; border:none; color:var(--text-sub); margin-top:15px; font-size:13px; cursor:pointer;" onclick="resetTtfState()">继续转换其他</button>
+                <button style="background:none; border:none; color:var(--text-sub); margin-top:15px; font-size:13px; cursor:pointer;" onclick="resetTtfState()">Convertir une autre police</button>
             </div>
         </div>
     </div>
 
     <div class="container file-explorer">
-        <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 5px; flex-shrink: 0;">设备文件</h2>
+        <h2 style="font-size: 18px; font-weight: 600; margin-bottom: 5px; flex-shrink: 0;">Fichiers de l'appareil</h2>
         
         <div class="explorer-header">
             <div class="path-display" id="current-path">/</div>
-            <button class="btn-back" id="btn-back" disabled>⬆️ 返回</button>
+            <button class="btn-back" id="btn-back" disabled>⬆️ Remonter</button>
         </div>
 
         <ul class="file-list" id="file-list">
-            <li style="text-align:center; padding: 20px; color:var(--text-sub); font-size: 14px;">加载中...</li>
+            <li style="text-align:center; padding: 20px; color:var(--text-sub); font-size: 14px;">Chargement...</li>
         </ul>
     </div>
 
     <div class="modal-overlay" id="delete-modal">
         <div class="modal-box">
-            <div class="modal-title">确认删除</div>
-            <div class="modal-desc" id="delete-modal-desc">你确定要删除该文件吗？</div>
+            <div class="modal-title">Confirmer la suppression</div>
+            <div class="modal-desc" id="delete-modal-desc">Voulez-vous vraiment supprimer ce fichier ?</div>
             <div class="modal-actions">
-                <button class="modal-btn btn-cancel" onclick="closeDeleteModal()">取消</button>
-                <button class="modal-btn btn-confirm" onclick="executeDelete()">删除</button>
+                <button class="modal-btn btn-cancel" onclick="closeDeleteModal()">Annuler</button>
+                <button class="modal-btn btn-confirm" onclick="executeDelete()">Supprimer</button>
             </div>
         </div>
     </div>
 
     <div class="modal-overlay" id="help-modal">
         <div class="modal-box" style="max-width: 360px; text-align: left;">
-            <div class="modal-title" style="text-align: center;">使用说明</div>
+            <div class="modal-title" style="text-align: center;">Mode d'emploi</div>
             <div class="modal-desc" style="text-align: left;">
-                <p><strong>1. 文件存放位置：</strong></p>
-                <p>• 电子书（.txt / .epub）请存放在 <code>/books</code> 目录下。</p>
-                <p>• 字体文件（.bin）请存放在 <code>/fonts</code> 目录下。</p>
+                <p><strong>1. Où ranger les fichiers :</strong></p>
+                <p>• Livres (.txt / .epub) : dossier <code>/books</code>.</p>
+                <p>• Polices (.ttf / .otf / .bin) : dossier <code>/fonts</code>.</p>
                 <br>
-                <p><strong>2. 传输注意事项：</strong></p>
-                <p>• <strong>重要：</strong>在传输文件前，请先在下方的“设备文件”浏览器中<strong>进入对应的文件夹</strong>（例如进入 <code>/books</code> 文件夹），然后再点击“开始发送”。文件将会上传到当前显示的路径下。</p>
-                <p>• 可以一次选择多个文件，它们会按顺序逐个上传。如果当前文件夹里已有同名文件，会先询问是否覆盖，选择取消就跳过这个文件。</p>
+                <p><strong>2. Pendant un envoi :</strong></p>
+                <p>• <strong>Important :</strong> avant d'envoyer, <strong>ouvrez le bon dossier</strong> dans « Fichiers de l'appareil » plus bas (par exemple <code>/books</code>), puis touchez « Envoyer ». Les fichiers vont dans le dossier affiché.</p>
+                <p>• Vous pouvez choisir plusieurs fichiers : ils sont envoyés l'un après l'autre. Si un fichier du même nom existe déjà, la page demande s'il faut le remplacer ; Annuler le saute.</p>
                 <br>
-                <p><strong>3. 字体生成功能：</strong></p>
-                <p>• 切换到“字体转换”标签，可以选择本地的 <code>.ttf</code> 字体文件，设置字号后转换为设备支持的 <code>.bin</code> 格式。</p>
-                <p>• 转换完成后，可以直接“传输至设备”，默认会保存到 <code>/fonts</code> 目录。</p>
+                <p><strong>3. Conversion de polices :</strong></p>
+                <p>• L'onglet « Polices » convertit une police <code>.ttf</code> en <code>.bin</code> à la taille choisie (facultatif : les .ttf sont lues directement).</p>
+                <p>• Une fois convertie, « Envoyer à l'appareil » la range dans <code>/fonts</code>.</p>
             </div>
             <div class="modal-actions">
-                <button class="modal-btn btn-cancel" style="background: var(--primary); color: white; width: 100%;" onclick="closeHelp()">知道了</button>
+                <button class="modal-btn btn-cancel" style="background: var(--primary); color: white; width: 100%;" onclick="closeHelp()">Compris</button>
             </div>
         </div>
     </div>
@@ -491,19 +491,19 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             if (failed === 0 && done > 0) {
                 resultIcon.textContent = '✓';
                 resultIcon.style.backgroundColor = 'var(--success)';
-                resultTitle.textContent = '传输完成';
+                resultTitle.textContent = 'Envoi terminé';
             } else if (failed > 0 && done > 0) {
                 resultIcon.textContent = '!';
                 resultIcon.style.backgroundColor = 'var(--warning)';
-                resultTitle.textContent = '部分传输失败';
+                resultTitle.textContent = 'Envoi partiellement échoué';
             } else if (failed > 0) {
                 resultIcon.textContent = '✕';
                 resultIcon.style.backgroundColor = 'var(--danger)';
-                resultTitle.textContent = '传输失败';
+                resultTitle.textContent = 'Échec de l\'envoi';
             } else {
                 resultIcon.textContent = '–';
                 resultIcon.style.backgroundColor = 'var(--text-sub)';
-                resultTitle.textContent = '已跳过传输';
+                resultTitle.textContent = 'Envoi ignoré';
             }
         }
 
@@ -516,7 +516,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             fileNameDisplay.textContent = '';
             uploadHint.style.display = 'block';
             uploadBtn.disabled = true;
-            uploadBtn.textContent = '开始发送';
+            uploadBtn.textContent = 'Envoyer';
             setOverallProgress(0);
             setFileProgress(0);
             setResultBanner(1, 0);
@@ -527,9 +527,9 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
                 const files = Array.from(this.files);
                 const totalKb = files.reduce((sum, f) => sum + f.size, 0) / 1024;
                 uploadHint.style.display = 'none';
-                fileNameDisplay.textContent = files.length === 1 ? files[0].name : '已选择 ' + files.length + ' 个文件';
+                fileNameDisplay.textContent = files.length === 1 ? files[0].name : files.length + ' fichiers sélectionnés';
                 uploadBtn.disabled = false;
-                uploadBtn.textContent = '开始发送 (' + totalKb.toFixed(1) + ' KB)';
+                uploadBtn.textContent = 'Envoyer (' + totalKb.toFixed(1) + ' KB)';
             } else {
                 resetUploadState();
             }
@@ -566,11 +566,11 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             return new Promise(resolve => {
                 const isBatch = total > 1;
                 if (isBatch) {
-                    progressLabel.textContent = '总进度（' + (index + 1) + ' / ' + total + '）';
-                    fileProgressLabel.textContent = '当前：' + file.name;
+                    progressLabel.textContent = 'Progression (' + (index + 1) + ' / ' + total + ')';
+                    fileProgressLabel.textContent = 'En cours : ' + file.name;
                     setFileProgress(0);
                 } else {
-                    progressLabel.textContent = '正在传输：' + file.name;
+                    progressLabel.textContent = 'Envoi : ' + file.name;
                     setOverallProgress(0);
                 }
 
@@ -620,7 +620,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             let skipped = 0;
             for (const file of files) {
                 if (existing.has(file.name.toLowerCase()) &&
-                    !confirm('「' + file.name + '」已存在，是否覆盖？\n点「取消」跳过这个文件。')) {
+                    !confirm('« ' + file.name + ' » existe déjà. Le remplacer ?\nAnnuler pour sauter ce fichier.')) {
                     skipped++;
                 } else {
                     queue.push(file);
@@ -632,7 +632,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
                 stepProgress.style.display = 'none';
                 stepSuccess.style.display = 'flex';
                 setResultBanner(0, 0);
-                uploadSummary.textContent = '已跳过 ' + skipped + ' 个文件';
+                uploadSummary.textContent = skipped + ' fichier(s) ignoré(s)';
                 retryBtn.style.display = 'none';
                 return;
             }
@@ -667,10 +667,10 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             stepProgress.style.display = 'none';
             stepSuccess.style.display = 'flex';
             setResultBanner(done, failedFiles.length);
-            let summary = '成功 ' + done + ' 个';
-            if (skipped) summary += '，跳过 ' + skipped + ' 个';
+            let summary = done + ' réussi(s)';
+            if (skipped) summary += ', ' + skipped + ' ignoré(s)';
             if (failedFiles.length) {
-                summary += '，失败 ' + failedFiles.length + ' 个：' + failedFiles.map(f => f.name).join('、');
+                summary += ', ' + failedFiles.length + ' en échec : ' + failedFiles.map(f => f.name).join(', ');
             }
             uploadSummary.textContent = summary;
             retryBtn.style.display = failedFiles.length ? 'block' : 'none';
@@ -718,7 +718,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             ttfNameDisplay.textContent = '';
             ttfUploadHint.style.display = 'block';
             ttfConvertBtn.disabled = true;
-            ttfConvertBtn.textContent = '开始转换';
+            ttfConvertBtn.textContent = 'Convertir';
             generatedBinBlob = null;
             
             selectedFontVersion = 3;
@@ -735,7 +735,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             if (this.files && this.files.length > 0) {
                 const file = this.files[0];
                 if (!file.name.toLowerCase().endsWith('.ttf')) {
-                    alert('仅支持 .ttf 格式文件');
+                    alert('Seuls les fichiers .ttf sont acceptés');
                     resetTtfState();
                     return;
                 }
@@ -769,14 +769,14 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
                     const percent = Math.floor((current / total) * 100);
                     document.getElementById('ttf-progress-bar').style.width = percent + '%';
                     document.getElementById('ttf-progress-percent').textContent = percent + '%';
-                    document.getElementById('ttf-progress-text').textContent = `正在渲染字符 ${current}/${total}`;
+                    document.getElementById('ttf-progress-text').textContent = `Rendu des caractères ${current}/${total}`;
                 });
                 
                 document.getElementById('ttf-step-progress').style.display = 'none';
                 document.getElementById('ttf-step-success').style.display = 'flex';
             } catch (err) {
                 console.error(err);
-                alert("字体转换失败，请检查文件是否损坏。");
+                alert("Échec de la conversion : le fichier est peut-être endommagé.");
                 resetTtfState();
             }
         });
@@ -798,7 +798,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             
             document.getElementById('ttf-step-success').style.display = 'none';
             document.getElementById('ttf-step-progress').style.display = 'block';
-            document.getElementById('ttf-progress-text').textContent = '正在传输至设备...';
+            document.getElementById('ttf-progress-text').textContent = 'Envoi vers l\'appareil...';
             document.getElementById('ttf-progress-bar').style.width = '0%';
             document.getElementById('ttf-progress-percent').textContent = '0%';
 
@@ -821,18 +821,18 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             xhr.onload = function() {
                 if (xhr.status === 200) {
                     setTimeout(() => {
-                        alert(`字体 [${fileName}] 已成功保存至设备 /fonts 目录！`);
+                        alert(`Police [${fileName}] enregistrée dans /fonts sur l'appareil !`);
                         resetTtfState();
                         loadDirectory('/fonts');
                     }, 500);
                 } else {
-                    alert('传输失败');
+                    alert('Échec de l\'envoi');
                     resetTtfState();
                 }
             };
 
             xhr.onerror = function() {
-                alert('传输失败');
+                alert('Échec de l\'envoi');
                 resetTtfState();
             };
 
@@ -1070,7 +1070,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
         }
 
 
-        /* === 下方设备文件浏览器逻辑 === */
+        /* === 下方Fichiers de l'appareil浏览器逻辑 === */
         function formatSize(bytes) {
             if (bytes === 0) return '0 B';
             const k = 1024;
@@ -1084,7 +1084,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
             currentPathEl.textContent = path;
             btnBack.disabled = (path === '/');
             
-            fileListEl.innerHTML = '<li style="text-align:center; padding: 20px; color:var(--text-sub); font-size: 14px;">加载中...</li>';
+            fileListEl.innerHTML = '<li style="text-align:center; padding: 20px; color:var(--text-sub); font-size: 14px;">Chargement...</li>';
             
             fetch(`/api/list?path=${encodeURIComponent(path)}`)
                 .then(response => {
@@ -1098,14 +1098,14 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
                 })
                 .catch(error => {
                     console.error('Error loading directory:', error);
-                    fileListEl.innerHTML = '<li style="text-align:center; padding: 20px; color:red; font-size: 14px;">加载失败</li>';
+                    fileListEl.innerHTML = '<li style="text-align:center; padding: 20px; color:red; font-size: 14px;">Échec du chargement</li>';
                 });
         }
 
         function renderFiles(files) {
             fileListEl.innerHTML = '';
             if (files.length === 0) {
-                fileListEl.innerHTML = '<li style="text-align:center; padding: 20px; color:var(--text-sub); font-size: 14px;">空文件夹</li>';
+                fileListEl.innerHTML = '<li style="text-align:center; padding: 20px; color:var(--text-sub); font-size: 14px;">Dossier vide</li>';
                 return;
             }
 
@@ -1118,7 +1118,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
                 const li = document.createElement('li');
                 li.className = 'file-item';
                 const icon = file.isDir ? '📁' : '📄';
-                const metaText = file.isDir ? '文件夹' : formatSize(file.size);
+                const metaText = file.isDir ? 'Dossier' : formatSize(file.size);
                 
                 li.innerHTML = `
                     <div class="item-icon ${file.isDir ? 'icon-dir' : 'icon-file'}">${icon}</div>
@@ -1162,7 +1162,7 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
 
         function openDeleteModal(fileName) {
             fileToDelete = fileName;
-            deleteModalDesc.innerHTML = `确定要删除文件<br><strong style="color:var(--text-main)">${fileName}</strong> 吗？<br>此操作不可恢复。`;
+            deleteModalDesc.innerHTML = `Supprimer le fichier<br><strong style="color:var(--text-main)">${fileName}</strong> ?<br>Cette action est irréversible.`;
             deleteModal.style.display = 'flex';
             setTimeout(() => deleteModal.classList.add('show'), 10);
         }
@@ -1184,12 +1184,12 @@ function Tree(){this.table=new Uint16Array(16),this.trans=new Uint16Array(288)}f
                             closeDeleteModal();
                             loadDirectory(currentPath);
                         } else {
-                            alert('删除失败');
+                            alert('Échec de la suppression');
                         }
                     })
                     .catch(error => {
                         console.error('Error deleting file:', error);
-                        alert('删除失败');
+                        alert('Échec de la suppression');
                     });
             }
         }

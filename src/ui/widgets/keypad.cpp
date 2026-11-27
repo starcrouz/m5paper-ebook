@@ -15,9 +15,9 @@ constexpr int kOkKey = 11;
 constexpr int kDotKey = 9;
 constexpr int kDecimalDeleteKey = 11;
 const char* const kIntKeyLabels[12] = {"1", "2", "3", "4",    "5", "6",
-                                       "7", "8", "9", "删除", "0", "确定"};
+                                       "7", "8", "9", "Effacer", "0", "OK"};
 const char* const kDecimalKeyLabels[12] = {"1", "2", "3", "4", "5", "6",
-                                           "7", "8", "9", ".", "0", "删除"};
+                                           "7", "8", "9", ".", "0", "Effacer"};
 
 }  // namespace
 
@@ -135,10 +135,10 @@ void Keypad::Draw(UiPainter& p) {
   canvas.drawRect(grid.x, grid.y, grid.w, grid.h, TFT_BLACK);
 
   if (allow_decimal_) {
-    DrawButton(p, cancel_, "取消");
-    DrawButton(p, ok_, "确定", /*filled=*/true);
+    DrawButton(p, cancel_, "Annuler");
+    DrawButton(p, ok_, "OK", /*filled=*/true);
   } else {
-    p.TextIn("取消", cancel_);
+    p.TextIn("Annuler", cancel_);
   }
 }
 

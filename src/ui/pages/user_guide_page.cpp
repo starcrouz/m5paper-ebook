@@ -56,7 +56,7 @@ void UserGuidePage::draw(app::AppContext& ctx, LGFX_Sprite& canvas) {
     paginate(ctx, canvas);
   }
 
-  std::string preload = "返回使用说明0123456789/· ";
+  std::string preload = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZàâçéèêëîïôûùüœÀÂÇÉÈÊÎÔÛŒ«»'’:;!?-0123456789/· ";
   if (current_page_idx_ >= 0 &&
       current_page_idx_ < static_cast<int>(pages_.size())) {
     preload += pages_[current_page_idx_];
@@ -72,7 +72,7 @@ void UserGuidePage::draw(app::AppContext& ctx, LGFX_Sprite& canvas) {
   }
 
   char prog_str[64];
-  std::snprintf(prog_str, sizeof(prog_str), "使用说明 · %d/%d",
+  std::snprintf(prog_str, sizeof(prog_str), "Mode d'emploi · %d/%d",
                 current_page_idx_ + 1, static_cast<int>(pages_.size()));
   ctx.DrawBottomBar({prog_str});
 }

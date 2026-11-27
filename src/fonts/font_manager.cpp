@@ -90,7 +90,7 @@ std::vector<std::string> FontManager::scanAvailableFonts() {
 }
 
 std::string FontManager::displayName(const std::string& path) {
-    if (path.empty() || path == "builtin") return "内置";
+    if (path.empty() || path == "builtin") return "Intégrée";
     size_t last_slash = path.find_last_of('/');
     std::string name =
         (last_slash == std::string::npos) ? path : path.substr(last_slash + 1);

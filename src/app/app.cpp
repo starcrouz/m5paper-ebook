@@ -195,7 +195,7 @@ void App::HandleSdError() {
 
 bool App::RemountStorage() {
   if (!storage_.Remount()) {
-    frame_.ShowPromptBox("未检测到TF卡，插入后点击屏幕重试");
+    frame_.ShowPromptBox("Insérez une carte SD et touchez");
     hal::TakeSdError();
     return false;
   }
